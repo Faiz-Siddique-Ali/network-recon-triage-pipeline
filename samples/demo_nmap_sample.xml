@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEMO SAMPLE XML ONLY — Replace with your own real isolated lab scan (e.g., Metasploitable2) before publishing. -->
+<nmaprun scanner="nmap" args="DEMO SAMPLE">
+  <host>
+    <status state="up" reason="echo-reply"/>
+    <address addr="192.168.56.101" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" extrainfo="DEMO SAMPLE"/>
+        <script id="ftp-anon" output="Anonymous FTP login allowed (DEMO SAMPLE)"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="4.7p1" extrainfo="protocol 2.0 (DEMO SAMPLE)"/>
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="Linux telnetd"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Apache httpd" version="2.2.8"/>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack"/>
+        <service name="netbios-ssn" product="Samba smbd" version="3.X"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>

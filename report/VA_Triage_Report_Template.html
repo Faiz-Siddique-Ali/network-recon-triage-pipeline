@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VA Triage Report — Network Recon Pipeline Template</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.4pt; line-height: 1.44; color: #000; background: #e5e7eb; }
+    .toolbar { max-width: 210mm; margin: 14px auto 0; padding: 10px 16px; background: #000; color: #fff; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt; }
+    .toolbar button { background: #fff; color: #000; border: none; padding: 6px 14px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    .doc { max-width: 210mm; margin: 12px auto 30px; background: #fff; padding: 16mm 15mm; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+    .cover { border: 2px solid #000; padding: 28mm 16mm; min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+    .kicker { font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; border-bottom: 1.5px solid #000; display: inline-block; padding-bottom: 4px; }
+    h1 { font-size: 23pt; margin-top: 12px; line-height: 1.15; }
+    h2 { font-size: 13pt; border-bottom: 2px solid #000; padding-bottom: 3px; margin: 16px 0 8px; page-break-after: avoid; }
+    p { margin-bottom: 6px; }
+    ul { padding-left: 18px; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.5pt; break-inside: avoid; }
+    th, td { border: 1px solid #000; padding: 5px 6px; text-align: left; vertical-align: top; }
+    th { background: #efefef; }
+    .todo { background: #fef3c7; color: #78350f; padding: 0 3px; }
+    @page { size: A4 portrait; margin: 13mm; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .doc { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+      .cover { min-height: 264mm; padding: 24mm 15mm; }
+      .todo { background: transparent; color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Template:</strong> Replace <span style="background:#fef3c7;color:#78350f;padding:0 3px;">[TODO]</span> with your real Metasploitable + OpenVAS/Nessus verified findings, then print to PDF.</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="doc">
+    <section class="cover">
+      <div>
+        <div class="kicker">Network Vulnerability Assessment &amp; Triage Report</div>
+        <h1>Automated Recon &amp; False-Positive Validation Report</h1>
+        <p style="font-size:11pt;margin-top:8px;color:#333;">Nmap (Python CLI Pipeline) + OpenVAS / Nessus Essentials Manual Triage</p>
+        <table style="margin-top:24px;">
+          <tr><th style="width:32%">Assessed Target</th><td>Isolated Lab VM: <code><span class="todo">[TODO: e.g., 192.168.56.101]</span></code></td></tr>
+          <tr><th>Network Type</th><td>VirtualBox Host-Only Lab Network (No Internet Exposure)</td></tr>
+          <tr><th>Tools Used</th><td>Python 3 (<code>recon_pipeline.py</code>), Nmap (NSE), OpenVAS / Nessus Essentials</td></tr>
+          <tr><th>Assessor</th><td>Faiz S — <a href="https://github.com/Faiz-Siddique-Ali" style="color:#000;">github.com/Faiz-Siddique-Ali</a></td></tr>
+          <tr><th>Assessment Date</th><td><span class="todo">[TODO: DD MMM YYYY]</span></td></tr>
+        </table>
+      </div>
+      <div style="border-top:1px solid #000;padding-top:8px;font-size:8.4pt;">
+        <strong>Authorization Notice:</strong> Conducted strictly inside an isolated, host-only virtual lab network owned by the assessor.
+      </div>
+    </section>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+      This report summarizes an automated network reconnaissance and vulnerability validation exercise conducted on an isolated lab host.
+      Open services discovered via <strong><code>recon_pipeline.py</code></strong> (Nmap XML parser) were cross-checked against <strong>OpenVAS / Nessus Essentials</strong> scan alerts and manually verified to remove false positives before producing prioritized, CVSS v3.1-scored remediation guidance.
+    </p>
+
+    <h2>2. Automated Recon Output Summary</h2>
+    <table>
+      <thead>
+        <tr><th>Port / Proto</th><th>Service</th><th>Product / Version</th><th>Initial Heuristic</th><th>Verified?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="todo">[e.g., 21/TCP]</span></td><td><span class="todo">[ftp]</span></td><td><span class="todo">[version]</span></td><td><span class="todo">[High]</span></td><td><span class="todo">[Yes / No]</span></td></tr>
+        <tr><td><span class="todo">[e.g., 23/TCP]</span></td><td><span class="todo">[telnet]</span></td><td><span class="todo">[version]</span></td><td><span class="todo">[Critical]</span></td><td><span class="todo">[Yes / No]</span></td></tr>
+        <tr><td><span class="todo">[e.g., 445/TCP]</span></td><td><span class="todo">[smb]</span></td><td><span class="todo">[version]</span></td><td><span class="todo">[High]</span></td><td><span class="todo">[Yes / No]</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Manual False-Positive Validation Matrix</h2>
+    <table>
+      <thead>
+        <tr><th>Scanner Alert / CVE</th><th>Affected Service</th><th>Scanner Severity</th><th>Final Status</th><th>Validation Evidence / Reason</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="todo">[Alert / CVE 1]</span></td><td><span class="todo">[Port/Service]</span></td><td><span class="todo">[Score]</span></td><td><span class="todo">[Confirmed / FP]</span></td><td><span class="todo">[Manual PoC / check performed]</span></td></tr>
+        <tr><td><span class="todo">[Alert / CVE 2]</span></td><td><span class="todo">[Port/Service]</span></td><td><span class="todo">[Score]</span></td><td><span class="todo">[Confirmed / FP]</span></td><td><span class="todo">[e.g., backported patch / ACL]</span></td></tr>
+        <tr><td><span class="todo">[Alert / CVE 3]</span></td><td><span class="todo">[Port/Service]</span></td><td><span class="todo">[Score]</span></td><td><span class="todo">[Confirmed / FP]</span></td><td><span class="todo">[Evidence note]</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Prioritized Remediation &amp; Hardening Plan</h2>
+    <table>
+      <thead>
+        <tr><th>Priority</th><th>Vulnerability / Service</th><th>CVSS v3.1</th><th>Recommended Hardening Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>P1 — Critical</td><td><span class="todo">[e.g., Cleartext Telnet / Legacy Backdoor]</span></td><td><span class="todo">[Score]</span></td><td>Disable service immediately, block port at firewall, replace with hardened SSH.</td></tr>
+        <tr><td>P2 — High</td><td><span class="todo">[e.g., Anonymous FTP / Legacy SMB]</span></td><td><span class="todo">[Score]</span></td><td>Disable anonymous access, disable SMBv1, enforce SMB signing &amp; least privilege.</td></tr>
+        <tr><td>P3 — Medium</td><td><span class="todo">[e.g., Outdated HTTP / TLS / Headers]</span></td><td><span class="todo">[Score]</span></td><td>Upgrade packages, enforce TLS 1.2+, deploy security headers &amp; regular patching.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
